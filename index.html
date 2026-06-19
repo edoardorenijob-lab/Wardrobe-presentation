@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Light SEO / Portfolio Context -->
+    <meta name="description" content="A strategic storytelling and copywriting showcase demonstrating HNWI capital allocation through the lens of luxury wardrobe architecture.">
+    <meta name="keywords" content="HNWI, luxury storytelling, copywriting portfolio, asset management, wardrobe architecture, data narrative, editorial design">
+    <meta name="author" content="Strategic Copywriting Portfolio">
+    
+    <title>A New Wardrobe</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Premium Editorial Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles */
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Mobile & Tablet: Vertical Scroll Flow */
+        @media (max-width: 1023px) {
+            .presentation-container {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+                width: 100%;
+            }
+            .slide-step {
+                opacity: 1 !important;
+                position: relative !important;
+                pointer-events: auto !important;
+                z-index: 1 !important;
+                height: auto !important;
+                min-height: auto;
+            }
+        }
+
+        /* Desktop: Horizontal Presentation Flow */
+        @media (min-width: 1024px) {
+            body {
+                overflow: hidden;
+            }
+            .presentation-container {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                max-height: calc(100vh - 160px);
+                max-width: calc((100vh - 160px) * 16 / 9);
+            }
+            .slide-step {
+                position: absolute;
+                top: 0; left: 0; right: 0; bottom: 0;
+                transition: opacity 0.6s ease;
+            }
+            .slide-inactive { opacity: 0; pointer-events: none; z-index: 0; }
+            .slide-active { opacity: 1; pointer-events: auto; z-index: 10; }
+        }
+    </style>
+</head>
+<body class="text-zinc-900 font-sans min-h-screen bg-white flex flex-col justify-between select-none overflow-x-hidden">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] bg-white flex items-center justify-center">
+        <h1 class="font-serif italic font-light text-4xl sm:text-5xl lg:text-7xl text-zinc-900 tracking-tight"><span class="text-amber-600 lining-nums">2025</span> Wardrobe Wrap</h1>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full shrink-0 z-[60] sticky top-0 bg-white">
+        <div class="max-w-6xl mx-auto w-full flex items-center justify-between px-4 sm:px-8 pt-4 sm:pt-8 pb-4 lg:pb-6">
+            <h1 onclick="goToFirstSlide()" class="font-serif italic font-semibold text-lg tracking-tight cursor-pointer hover:text-zinc-500 transition-colors" title="Return to Start">A New Wardrobe</h1>
+            <button onclick="toggleAutoplay()" id="autoplay-btn" class="hidden lg:flex items-center gap-2 text-[10px] font-semibold text-zinc-400 hover:text-zinc-900 transition-colors uppercase tracking-widest">
+                <i data-lucide="play" class="w-3 h-3" id="autoplay-icon"></i> <span id="autoplay-text">Autoplay</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-6xl mx-auto flex items-center justify-center relative my-4 lg:my-0 px-4 sm:px-8">
+        
+        <!-- Desktop Navigation Arrows -->
+        <button id="prev-btn" onclick="prevSlide()" class="hidden lg:block absolute left-[-2rem] md:left-[-3rem] top-1/2 -translate-y-1/2 p-2 text-zinc-400 hover:text-zinc-900 transition-colors z-50">
+            <i data-lucide="arrow-left" class="w-3 h-3"></i>
+        </button>
+        <button id="next-btn" onclick="nextSlide()" class="hidden lg:block absolute right-[-2rem] md:right-[-3rem] top-1/2 -translate-y-1/2 p-2 text-zinc-400 hover:text-zinc-900 transition-colors z-50">
+            <i data-lucide="arrow-right" class="w-3 h-3"></i>
+        </button>
+
+        <!-- Responsive Presentation View -->
+        <div class="presentation-container">
+            
+            <!-- SLIDE 1 -->
+            <div id="slide-1" class="slide-step slide-active w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Section 01 - The Context</h3>
+                    <h2 class="font-serif text-4xl sm:text-5xl lg:text-7xl text-zinc-900 font-semibold tracking-tight leading-none mt-2">
+                        Form Follows <br><span class="italic text-zinc-400">Fluidity.</span>
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="text-base sm:text-lg text-zinc-700 font-light leading-relaxed">
+                            A luxury wardrobe is an asset portfolio requiring structural and stylistic balance: due to risks of a rapid operational depreciation, we must ensure resilience against both collection growth and stylistic new trends.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 bg-zinc-50 p-6 border border-zinc-200 flex flex-col gap-2">
+                        <span class="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest">Our Goal</span>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Transforming 7,712 cataloged items into an elegant, risk-mitigated system for H2 2026.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div id="slide-2" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Section 02 - Asset Ledger</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">The Inventory Baseline</h2>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 my-auto">
+                    <div class="border-t border-zinc-900 pt-4 space-y-2">
+                        <span class="text-[10px] text-zinc-400 font-semibold uppercase tracking-widest block">Complete Portfolio</span>
+                        <span class="text-4xl sm:text-5xl font-light tracking-tight text-zinc-900 block">7,712</span>
+                    </div>
+                    <div class="border-t border-emerald-600 pt-4 space-y-2">
+                        <span class="text-[10px] text-emerald-600 font-semibold uppercase tracking-widest block">New Acquisitions</span>
+                        <span class="text-4xl sm:text-5xl font-light tracking-tight text-emerald-600 block">774</span>
+                    </div>
+                    <div class="border-t border-zinc-900 pt-4 space-y-2">
+                        <span class="text-[10px] text-zinc-400 font-semibold uppercase tracking-widest block">Renewal Index</span>
+                        <span class="text-4xl sm:text-5xl font-light tracking-tight text-zinc-900 block">10,03%</span>
+                    </div>
+                    <div class="border-t border-amber-600 pt-4 space-y-2">
+                        <span class="text-[10px] text-amber-600 font-semibold uppercase tracking-widest block">MLI</span>
+                        <span class="text-4xl sm:text-5xl font-light tracking-tight text-amber-600 block">55,5%</span>
+                    </div>
+                </div>
+                <p class="text-sm text-zinc-600 font-light max-w-3xl">
+                    The asset ledger confirms that expenditures are extremely focused on MLI "Most Liked Items": jackets and trousers, therefore creating an imbalance that threatens overall wardrobe utility and which demands reallocation.
+                </p>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div id="slide-3" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Section 03 - Brand Diversification</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">Capital Allocation Segments</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto items-center">
+                    <div class="lg:col-span-6 border border-zinc-200 p-6 sm:p-8 space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-2">
+                                <span class="text-zinc-900 font-medium">Luxury Foundations (Dior, Chanel, etc.)</span>
+                                <span class="text-zinc-900 font-bold">61.2%</span>
+                            </div>
+                            <div class="w-full bg-zinc-100 h-1"><div class="bg-zinc-900 h-full" style="width: 61.2%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-2">
+                                <span class="text-zinc-600 font-medium">Agile Essentials (Vicolo, Zara, etc.)</span>
+                                <span class="text-zinc-500 font-bold">26.5%</span>
+                            </div>
+                            <div class="w-full bg-zinc-100 h-1"><div class="bg-zinc-400 h-full" style="width: 26.5%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-2">
+                                <span class="text-zinc-600 font-medium">Contemporary Niche (Ermanno Scervino, etc.)</span>
+                                <span class="text-zinc-500 font-bold">12.3%</span>
+                            </div>
+                            <div class="w-full bg-zinc-100 h-1"><div class="bg-zinc-200 h-full" style="width: 12.3%"></div></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                        <p class="text-sm text-zinc-700 leading-relaxed font-light">
+                            Premium capital is concentrated within long-term luxury foundations like Christian Dior (83.3% skirt concentration, ntr.) and Chanel, maintaining strong structural value.
+                        </p>
+                        <p class="text-sm text-zinc-700 leading-relaxed font-light">
+                            Conversely, agile essentials (Vicolo leading with 29 new items) absorb day-to-day wear cathegory without diluting core capital.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4 -->
+            <div id="slide-4" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Section 04 - Aesthetics</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">Material & Chromatic Code</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <p class="text-base sm:text-lg text-zinc-700 font-light leading-relaxed">
+                            A stark, dual-tone foundation dictates the archive’s visual language.
+                        </p>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            Heavy garnments are almost exclusively anchored in Black Leather and Denim, providing protective, rigid outer layers. Interior and fluid layers pivot drastically to White Silk and Cotton, ensuring contrast and breathability.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-zinc-900 text-white p-6 flex flex-col justify-between min-h-[140px] lg:min-h-[160px]">
+                            <span class="text-[10px] uppercase tracking-widest font-semibold opacity-70">External Layers</span>
+                            <span class="font-serif text-3xl italic">Black / Leather</span>
+                        </div>
+                        <div class="bg-zinc-50 border border-zinc-200 text-zinc-900 p-6 flex flex-col justify-between min-h-[140px] lg:min-h-[160px]">
+                            <span class="text-[10px] uppercase tracking-widest font-semibold text-zinc-400">Interior Layers</span>
+                            <span class="font-serif text-3xl italic">White / Silk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5 -->
+            <div id="slide-5" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Section 05 - Behavioral Analytics</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">Historical Silhouette Bias</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto lg:h-64">
+                    <div class="lg:col-span-6 space-y-4 h-full flex flex-col justify-center">
+                        <p class="text-sm text-zinc-700 leading-relaxed font-light">
+                            The adoption of oversized silhouettes is not a sudden aesthetic shift, but a confirmation of existing purchasing behavior.
+                        </p>
+                        <p class="text-sm text-zinc-700 leading-relaxed font-light">
+                            Data proves an staggering historical bias toward wider fits over rigid linearity.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-6 flex items-end gap-6 h-48 sm:h-64 lg:h-full pb-4 border-b border-zinc-200">
+                        <div class="w-1/2 flex flex-col items-center gap-3 justify-end h-full">
+                            <div class="w-full bg-zinc-900" style="height: 100%;"></div>
+                            <span class="text-xs font-semibold text-zinc-900 uppercase">Wide (695)</span>
+                        </div>
+                        <div class="w-1/2 flex flex-col items-center gap-3 justify-end h-full">
+                            <div class="w-full bg-zinc-200" style="height: 34%;"></div>
+                            <span class="text-xs font-medium text-zinc-500 uppercase">Straight (238)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6 -->
+            <div id="slide-6" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-amber-600">Section 06 - Challenge</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">The 20% Fit-Sensitivity Risk</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <p class="text-base sm:text-lg text-zinc-700 font-light leading-relaxed">
+                            A luxury wardrobe must withstand physical changes. A calculated variation in the client's physical frame introduces an abrupt <strong class="text-amber-600 font-medium">20% depletion risk factor</strong>.
+                        </p>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            This systemic disruption renders over 660 garments immediately unwearable, creating a severe functional deficit in the lower and outer layers.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-6 bg-zinc-50 border border-zinc-200 p-6 sm:p-8 space-y-4">
+                        <span class="text-[10px] font-semibold text-amber-600 uppercase tracking-widest block">Systemic Depreciation</span>
+                        <div class="flex justify-between text-sm border-b border-zinc-200 pb-3">
+                            <span class="text-zinc-600">Rigid Pants (Waist/Thigh Risk)</span>
+                            <span class="text-amber-600 font-bold">-323 Items</span>
+                        </div>
+                        <div class="flex justify-between text-sm border-b border-zinc-200 pb-3">
+                            <span class="text-zinc-600">Structured Jackets (Chest Risk)</span>
+                            <span class="text-amber-600 font-bold">-343 Items</span>
+                        </div>
+                        <div class="flex justify-between text-sm pt-2 text-zinc-900 font-semibold">
+                            <span>Total Obsolete Garments:</span>
+                            <span>-666 Items</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7 -->
+            <div id="slide-7" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-emerald-600">Section 07 - Error Management</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">Redirection Strategy</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto items-center">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="border-l border-emerald-600 pl-4">
+                            <h4 class="text-xs font-semibold text-zinc-900 uppercase tracking-widest">Deconstruction Principle</h4>
+                            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Replacing straighter tailorings with more fluid and wider cuts that move naturally with the client's frame.</p>
+                        </div>
+                        <div class="border-l border-zinc-300 pl-4">
+                            <h4 class="text-xs font-semibold text-zinc-900 uppercase tracking-widest">Elasticity Rule</h4>
+                            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Stopping acquisition of garnments with lower stretch capabilities (Knitwear).</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <p class="text-base sm:text-lg text-zinc-700 font-light leading-relaxed">
+                            To correct the deficit, we must consider a volume distribution. We do not expand capital outlay; instead, we perform a <strong class="text-emerald-600 font-medium">budget re-allocation</strong> toward unstructured outerwear and lower layers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8 -->
+            <div id="slide-8" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Section 08 - Capital Management</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">Legacy Assets & Freezes</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <p class="text-base sm:text-lg text-zinc-700 font-light leading-relaxed">
+                            Protecting cash flow requires identifying dead-weight categories.
+                        </p>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            Heavy winter outerwear (Furs and Winter Coats) exhibit negligible renewal rates. We consider these as "Legacy Assets." By enforcing a strict budget freeze here, we liberate critical funds for immediate necessities.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-semibold text-zinc-900">Furs (0 Acquisitions)</span>
+                            <span class="text-[10px] bg-zinc-100 text-zinc-500 px-2 py-1 uppercase tracking-widest font-semibold">0% Renewal</span>
+                        </div>
+                        <div class="w-full bg-zinc-100 h-2 mb-8"><div class="bg-zinc-200 h-full" style="width: 2%"></div></div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-semibold text-zinc-900">Winter Coats (4 Acquisitions)</span>
+                            <span class="text-[10px] bg-zinc-100 text-zinc-500 px-2 py-1 uppercase tracking-widest font-semibold">Active Freeze Required</span>
+                        </div>
+                        <div class="w-full bg-zinc-100 h-2"><div class="bg-zinc-300 h-full" style="width: 5%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9 -->
+            <div id="slide-9" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-emerald-600">Section 09 - Simulation</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">2026 Forecast Directives</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 my-auto items-center">
+                    <div class="lg:col-span-5 h-48 sm:h-56 w-full relative">
+                        <canvas id="chart-pres-forecast"></canvas>
+                    </div>
+                    <div class="lg:col-span-7 bg-zinc-50 border border-emerald-100 p-6 sm:p-8 space-y-4">
+                        <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-widest block">Actionable Procurement Directives</span>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <span class="text-zinc-900 font-semibold block">1. Lower Layers Focus:</span>
+                                <span class="text-zinc-600 font-light">Acquire exclusively <strong class="text-emerald-600 font-medium">Wide Trousers / Palazzo</strong> to clear the deficit.</span>
+                            </div>
+                            <div>
+                                <span class="text-zinc-900 font-semibold block">2. Upper Layers Focus:</span>
+                                <span class="text-zinc-600 font-light">Acquire oversized <strong class="text-emerald-600 font-medium">Deconstructed Blazers</strong> to mitigate chest strain risk.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10 -->
+            <div id="slide-10" class="slide-step slide-inactive w-full h-full bg-white border border-zinc-200 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8 lg:gap-0">
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-semibold uppercase tracking-widest text-emerald-600">Section 10 - Client Advisory</h3>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-zinc-900 font-semibold">Value Based Procurement "VBP"</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <p class="text-base sm:text-lg text-zinc-700 font-light leading-relaxed">
+                            A physical evolution dictates a wardrobe evolution. Holding onto obsolete, structured garments creates unnecessary augment of volume and depreciates the utility of the archive.
+                        </p>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            We advise a definitive sale of the <strong class="text-zinc-900 font-medium">666 restrictive items</strong>. By discarding garnments that no longer serve client's stronger frame, we maximize the closet space capability.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 bg-zinc-50 border border-zinc-200 p-6 sm:p-8 space-y-4">
+                        <span class="text-[10px] font-semibold text-emerald-600 uppercase tracking-widest block">Execution strategy</span>
+                        <ul class="space-y-4 text-sm text-zinc-600">
+                            <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> <span>Sale restrictive tailoring.</span></li>
+                            <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> <span>Redirect capital entirely to accommodating shapes.</span></li>
+                            <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> <span>Maximize closet space for high-utility fits.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="text-[10px] text-zinc-400 uppercase tracking-widest">
+                    Thank you for your attention.
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer (Desktop Only) -->
+    <footer class="w-full max-w-6xl mx-auto pb-4 sm:pb-8 pt-4 hidden lg:flex items-center justify-center shrink-0 z-50">
+        <div class="text-[10px] text-zinc-400 font-semibold tracking-widest uppercase">
+            <span id="current-slide-lbl" class="text-zinc-900">1</span> / 10
+        </div>
+    </footer>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+        let autoplayActive = false;
+        let autoplayTimer = null;
+        let presentationChart = null;
+
+        window.onload = function() {
+            lucide.createIcons();
+            initializePresChart();
+            
+            // Only update UI if on desktop view initially
+            if (window.innerWidth >= 1024) {
+                updateSlideUI();
+            }
+            
+            // Splash Screen Timer (1.2 seconds)
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if(splash) splash.style.display = 'none';
+            }, 1200);
+
+            // Wire Keyboard Controllers
+            document.body.addEventListener('keydown', function(e) {
+                if (window.innerWidth >= 1024) {
+                    if(e.key === 'ArrowRight' || e.key === ' ') { nextSlide(); }
+                    if(e.key === 'ArrowLeft') { prevSlide(); }
+                }
+            });
+
+            // Handle resizing edge cases
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 1024) {
+                    updateSlideUI();
+                }
+                if(presentationChart) {
+                    presentationChart.resize();
+                }
+            });
+        };
+
+        function updateSlideUI() {
+            for(let i = 1; i <= totalSlides; i++) {
+                const el = document.getElementById(`slide-${i}`);
+                if(i === currentSlide) {
+                    el.classList.remove('slide-inactive');
+                    el.classList.add('slide-active');
+                } else {
+                    el.classList.remove('slide-active');
+                    el.classList.add('slide-inactive');
+                }
+            }
+            document.getElementById('current-slide-lbl').textContent = currentSlide;
+            
+            // Update Arrow Visibility
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            if(prevBtn) prevBtn.style.visibility = currentSlide === 1 ? 'hidden' : 'visible';
+            if(nextBtn) nextBtn.style.visibility = currentSlide === totalSlides ? 'hidden' : 'visible';
+
+            // Force redraw chart if visible to prevent layout bugs
+            if(currentSlide === 9 && presentationChart) {
+                setTimeout(() => { presentationChart.resize(); }, 50);
+            }
+        }
+
+        function nextSlide() {
+            if(currentSlide < totalSlides) { 
+                currentSlide++; 
+                updateSlideUI(); 
+            }
+        }
+
+        function prevSlide() {
+            if(currentSlide > 1) { 
+                currentSlide--; 
+                updateSlideUI(); 
+            }
+        }
+
+        function toggleAutoplay() {
+            const icon = document.getElementById('autoplay-icon');
+            const txt = document.getElementById('autoplay-text');
+            
+            if(!autoplayActive) {
+                autoplayActive = true;
+                icon.setAttribute('data-lucide', 'pause');
+                txt.textContent = "Running";
+                autoplayTimer = setInterval(() => {
+                    if(currentSlide < totalSlides) { nextSlide(); }
+                    else { toggleAutoplay(); } // Stop at the end
+                }, 4000);
+            } else {
+                autoplayActive = false;
+                icon.setAttribute('data-lucide', 'play');
+                txt.textContent = "Autoplay";
+                clearInterval(autoplayTimer);
+            }
+            lucide.createIcons();
+        }
+
+        function goToFirstSlide() {
+            // Trigger Splash Screen
+            const splash = document.getElementById('splash-screen');
+            if(splash) splash.style.display = 'flex';
+            
+            // Reset position silently behind the splash
+            if (window.innerWidth >= 1024) {
+                currentSlide = 1;
+                updateSlideUI();
+            } else {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            // Remove Splash Screen after 1.2s
+            setTimeout(() => {
+                if(splash) splash.style.display = 'none';
+            }, 1200);
+        }
+
+        function initializePresChart() {
+            const ctx = document.getElementById('chart-pres-forecast').getContext('2d');
+            presentationChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Historical', 'H1 Actual', '2026 Forecast'],
+                    datasets: [{
+                        data: [774, 350, 700],
+                        backgroundColor: ['#e4e4e7', '#10b981', '#059669'], // zinc-200, emerald-500, emerald-600
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { family: 'Montserrat', size: 10 } } },
+                        y: { grid: { color: '#f4f4f5' }, border: { dash: [2,2] }, ticks: { font: { family: 'Montserrat', size: 10 } } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
